@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Tour Packages | Chaitanya Travels Pune</title>
+    <meta name="description" content="Browse our collection of domestic and international holiday tour packages. Customize your next adventure, family trip, honeymoon or pilgrimage with Chaitanya Travels.">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Specific layout styles for Packages filtering page */
+        .packages-page-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .filter-sidebar {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+        }
+        .filter-group {
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+        .filter-group:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+        .filter-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+        body.dark-mode .filter-title {
+            color: #ffffff;
+        }
+        .filter-checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        .filter-checkbox-label input {
+            cursor: pointer;
+        }
+        .range-slider-wrap {
+            margin-top: 10px;
+        }
+        .range-slider-wrap input {
+            width: 100%;
+            cursor: pointer;
+            accent-color: var(--secondary);
+        }
+        .budget-value-display {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 15px;
+            margin-top: 6px;
+            display: block;
+        }
+        .sorting-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            background: var(--card-bg);
+            padding: 16px 24px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+        .sort-select {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-pure);
+            color: var(--text-main);
+            border-radius: var(--border-radius-sm);
+            font-size: 14px;
+        }
+        @media screen and (max-width: 900px) {
+            .packages-page-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader-screen">
+        <div class="loader-spinner"></div>
+        <div class="loader-logo">CHAITANYA <span>TRAVELS</span></div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scroll-bar"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="navbar-wrapper">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">C</div>
+                <div class="logo-text">CHAITANYA <span>TRAVELS</span></div>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                
+                <!-- Mega Menu for Packages -->
+                <div class="nav-item-dropdown has-mega-menu">
+                    <a href="packages.html" class="nav-link active">
+                        Packages 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </a>
+                    <div class="mega-menu">
+                        <div>
+                            <div class="mega-column-title">Domestic Tours</div>
+                            <ul>
+                                <li><a class="dropdown-link" href="domestic.html#kerala">Kerala Packages</a></li>
+                                <li><a class="dropdown-link" href="domestic.html#kashmir">Kashmir Paradise</a></li>
+                                <li><a class="dropdown-link" href="domestic.html#goa">Goa Beach Escapes</a></li>
+                                <li><a class="dropdown-link" href="domestic.html#rajasthan">Rajasthan Heritage</a></li>
+                                <li><a class="dropdown-link" href="domestic.html#himachal">Himachal Hills</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="mega-column-title">International Tours</div>
+                            <ul>
+                                <li><a class="dropdown-link" href="international.html#dubai">Dubai Extravaganza</a></li>
+                                <li><a class="dropdown-link" href="international.html#thailand">Thailand Tropical</a></li>
+                                <li><a class="dropdown-link" href="international.html#singapore">Singapore Wonders</a></li>
+                                <li><a class="dropdown-link" href="international.html#bali">Bali Romantic Holidays</a></li>
+                                <li><a class="dropdown-link" href="international.html#maldives">Maldives Luxury Villas</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="mega-column-title">Specialty Tours</div>
+                            <ul>
+                                <li><a class="dropdown-link" href="packages.html?category=pilgrimage">Pilgrimage Specials</a></li>
+                                <li><a class="dropdown-link" href="packages.html?category=adventure">Adventure Tours</a></li>
+                                <li><a class="dropdown-link" href="packages.html?category=honeymoon">Honeymoon Specials</a></li>
+                                <li><a class="dropdown-link" href="packages.html?category=family">Family Holidays</a></li>
+                                <li><a class="dropdown-link" href="packages.html?category=group">Group Tours</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="mega-column-title">Visa & Passport</div>
+                            <ul>
+                                <li><a class="dropdown-link" href="visa.html">Visa Assistance</a></li>
+                                <li><a class="dropdown-link" href="passport.html">New Passport Applications</a></li>
+                                <li><a class="dropdown-link" href="passport.html#renewal">Passport Renewals</a></li>
+                                <li><a class="dropdown-link" href="services.html#forex">Foreign Exchange</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown Menu for Services -->
+                <div class="nav-item-dropdown">
+                    <a href="services.html" class="nav-link">
+                        Services 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-link" href="services.html#flights">Air Ticket Booking</a></li>
+                        <li><a class="dropdown-link" href="services.html#hotels">Hotel Booking</a></li>
+                        <li><a class="dropdown-link" href="visa.html">Visa Processing</a></li>
+                        <li><a class="dropdown-link" href="passport.html">Passport Services</a></li>
+                        <li><a class="dropdown-link" href="services.html#forex">Foreign Exchange</a></li>
+                        <li><a class="dropdown-link" href="services.html#insurance">Travel Insurance</a></li>
+                        <li><a class="dropdown-link" href="services.html#freelance">Freelance Tour Manager</a></li>
+                    </ul>
+                </div>
+
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                
+                <a href="contact.html" class="nav-cta">Book Now</a>
+            </nav>
+
+            <!-- Dark Mode Toggle and Hamburger -->
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="theme-toggle-btn" aria-label="Toggle dark mode"></div>
+                <div class="mobile-toggle" id="mobile-toggle" aria-label="Open navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header (Breadcrumbs) -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate-slide-up">Browse Tour Packages</h1>
+            <div class="breadcrumbs animate-slide-up delay-100">
+                <a href="index.html">Home</a>
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                <span>Packages</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <section class="page-content-wrapper">
+        <div class="container">
+            <div class="packages-page-layout">
+                <!-- Left Sidebar Filters -->
+                <aside class="filter-sidebar animate-slide-left">
+                    <form id="sidebar-filters-form">
+                        <!-- Search Box -->
+                        <div class="filter-group">
+                            <h3 class="filter-title">Search Destination</h3>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <input type="text" id="filter-dest" class="form-control" placeholder="Search (e.g. Goa)">
+                            </div>
+                        </div>
+
+                        <!-- Budget Range -->
+                        <div class="filter-group">
+                            <h3 class="filter-title">Max Budget</h3>
+                            <div class="range-slider-wrap">
+                                <input type="range" id="filter-budget" min="15000" max="150000" step="5000" value="100000">
+                                <span class="budget-value-display" id="budget-value">₹1,00,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Category Checklist -->
+                        <div class="filter-group">
+                            <h3 class="filter-title">Category</h3>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" name="category" value="luxury"> Luxury Holidays
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" name="category" value="honeymoon"> Honeymoon Specials
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" name="category" value="family"> Family Retreats
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" name="category" value="pilgrimage"> Pilgrimages
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" name="category" value="adventure"> Adventure & Wildlife
+                            </label>
+                        </div>
+
+                        <!-- Tour Duration -->
+                        <div class="filter-group">
+                            <h3 class="filter-title">Duration</h3>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" name="duration" value="1-5"> 1 - 5 Days
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" name="duration" value="6-10"> 6 - 10 Days
+                            </label>
+                            <label class="filter-checkbox-label">
+                                <input type="checkbox" name="duration" value="11+"> 11+ Days
+                            </label>
+                        </div>
+
+                        <button type="reset" class="btn btn-outline" style="width: 100%; font-size: 14px; padding: 10px;">Clear Filters</button>
+                    </form>
+                </aside>
+
+                <!-- Right Side Packages Grid -->
+                <main>
+                    <!-- Sorting bar -->
+                    <div class="sorting-header animate-slide-up">
+                        <div style="font-size: 14px; font-weight: 500; color: var(--text-muted);">
+                            Showing <span id="packages-count" style="color: var(--primary); font-weight: 700;">6</span> Packages
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <label for="sort-select" style="font-size: 14px; font-weight: 600; color: var(--text-main);">Sort By:</label>
+                            <select id="sort-select" class="sort-select">
+                                <option value="default">Default Match</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="duration">Duration Days</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Package Cards List -->
+                    <div class="packages-grid" style="grid-template-columns: repeat(2, 1fr);">
+                        <!-- Package 1: Kashmir -->
+                        <div class="package-card package-card-filterable animate-slide-up" data-category="domestic" data-tags="luxury,family,6-10" data-price="28500">
+                            <div class="package-image-wrap">
+                                <span class="package-badge">Popular</span>
+                                <img class="package-image" src="https://images.unsplash.com/photo-1566228015668-4c45dbc4e2f5?auto=format&fit=crop&w=600&q=80" alt="Kashmir Paradise Tour" loading="lazy">
+                                <span class="package-duration">6 Days / 5 Nights</span>
+                            </div>
+                            <div class="package-body">
+                                <span class="package-dest">India</span>
+                                <h3 class="package-title">Heavenly Kashmir Paradise</h3>
+                                <ul class="package-highlights">
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Shikara Ride in Dal Lake</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Gulmarg Ski Lift Experience</li>
+                                </ul>
+                                <div class="package-footer">
+                                    <div class="package-price">
+                                        <span>Starting from</span>
+                                        <span>₹28,500</span>
+                                    </div>
+                                    <button class="btn btn-secondary btn-book-now" data-package="Kashmir Paradise" data-price="28500">Book Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Package 2: Dubai -->
+                        <div class="package-card package-card-filterable animate-slide-up" data-category="international" data-tags="luxury,family,1-5" data-price="48990">
+                            <div class="package-image-wrap">
+                                <span class="package-badge">Luxury</span>
+                                <img class="package-image" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" alt="Dubai City Skyline Tour" loading="lazy">
+                                <span class="package-duration">5 Days / 4 Nights</span>
+                            </div>
+                            <div class="package-body">
+                                <span class="package-dest">United Arab Emirates</span>
+                                <h3 class="package-title">Dubai Extravaganza Tour</h3>
+                                <ul class="package-highlights">
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Burj Khalifa Entry Vouchers</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Desert Dune Bashing Ride</li>
+                                </ul>
+                                <div class="package-footer">
+                                    <div class="package-price">
+                                        <span>Starting from</span>
+                                        <span>₹48,990</span>
+                                    </div>
+                                    <button class="btn btn-secondary btn-book-now" data-package="Dubai Extravaganza" data-price="48990">Book Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Package 3: Kerala -->
+                        <div class="package-card package-card-filterable animate-slide-up" data-category="domestic" data-tags="family,honeymoon,6-10" data-price="22400">
+                            <div class="package-image-wrap">
+                                <span class="package-badge">Best Seller</span>
+                                <img class="package-image" src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=600&q=80" alt="Kerala Backwaters Tour" loading="lazy">
+                                <span class="package-duration">7 Days / 6 Nights</span>
+                            </div>
+                            <div class="package-body">
+                                <span class="package-dest">India</span>
+                                <h3 class="package-title">Kerala Houseboat & Hills</h3>
+                                <ul class="package-highlights">
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Munnar Valleys & Tea estates</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Alleppey backwaters luxury houseboat</li>
+                                </ul>
+                                <div class="package-footer">
+                                    <div class="package-price">
+                                        <span>Starting from</span>
+                                        <span>₹22,400</span>
+                                    </div>
+                                    <button class="btn btn-secondary btn-book-now" data-package="Kerala Houseboat" data-price="22400">Book Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Package 4: Singapore -->
+                        <div class="package-card package-card-filterable animate-slide-up" data-category="international" data-tags="family,luxury,6-10" data-price="62500">
+                            <div class="package-image-wrap">
+                                <span class="package-badge">City Tour</span>
+                                <img class="package-image" src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=600&q=80" alt="Singapore Skyline Marina Bay" loading="lazy">
+                                <span class="package-duration">6 Days / 5 Nights</span>
+                            </div>
+                            <div class="package-body">
+                                <span class="package-dest">Singapore</span>
+                                <h3 class="package-title">Singapore Wonders Escape</h3>
+                                <ul class="package-highlights">
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Sentosa Island Cable Car Tour</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Universal Studios entry ticket</li>
+                                </ul>
+                                <div class="package-footer">
+                                    <div class="package-price">
+                                        <span>Starting from</span>
+                                        <span>₹62,500</span>
+                                    </div>
+                                    <button class="btn btn-secondary btn-book-now" data-package="Singapore Wonders" data-price="62500">Book Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Package 5: Bali -->
+                        <div class="package-card package-card-filterable animate-slide-up" data-category="international" data-tags="honeymoon,luxury,6-10" data-price="39900">
+                            <div class="package-image-wrap">
+                                <span class="package-badge">Romantic</span>
+                                <img class="package-image" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80" alt="Bali Beach Romantic Villa" loading="lazy">
+                                <span class="package-duration">6 Days / 5 Nights</span>
+                            </div>
+                            <div class="package-body">
+                                <span class="package-dest">Indonesia</span>
+                                <h3 class="package-title">Bali Romantic Escapes</h3>
+                                <ul class="package-highlights">
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Private pool villa stay in Ubud</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Kintamani Volcano sightseeing</li>
+                                </ul>
+                                <div class="package-footer">
+                                    <div class="package-price">
+                                        <span>Starting from</span>
+                                        <span>₹39,900</span>
+                                    </div>
+                                    <button class="btn btn-secondary btn-book-now" data-package="Bali Romantic Escapes" data-price="39900">Book Now</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Package 6: Goa -->
+                        <div class="package-card package-card-filterable animate-slide-up" data-category="domestic" data-tags="adventure,family,1-5" data-price="12500">
+                            <div class="package-image-wrap">
+                                <span class="package-badge">Beach Holiday</span>
+                                <img class="package-image" src="https://images.unsplash.com/photo-1506461883276-594a12b11cc3?auto=format&fit=crop&w=600&q=80" alt="Goa Sandy Beaches" loading="lazy">
+                                <span class="package-duration">4 Days / 3 Nights</span>
+                            </div>
+                            <div class="package-body">
+                                <span class="package-dest">India</span>
+                                <h3 class="package-title">Sun-Kissed Goa Getaway</h3>
+                                <ul class="package-highlights">
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> North Goa heritage beach tour</li>
+                                    <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Scuba diving and water sports</li>
+                                </ul>
+                                <div class="package-footer">
+                                    <div class="package-price">
+                                        <span>Starting from</span>
+                                        <span>₹12,500</span>
+                                    </div>
+                                    <button class="btn btn-secondary btn-book-now" data-package="Goa Getaway" data-price="12500">Book Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <div class="logo-icon" style="background: var(--secondary); color: #ffffff; border-color: #ffffff;">C</div>
+                    <div class="logo-text" style="color: #ffffff;">CHAITANYA <span style="color: var(--secondary);">TRAVELS</span></div>
+                </a>
+                <p class="footer-desc">Providing premium, high-value travel tours and vacation package setups for families, couples, and groups. Your trusted booking consultant in Pune.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon" aria-label="Facebook Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                    <a href="#" class="social-icon" aria-label="Instagram Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="#" class="social-icon" aria-label="Twitter Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-column-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="packages.html">Tour Packages</a></li>
+                    <li><a href="gallery.html">Photo Gallery</a></li>
+                    <li><a href="blog.html">Travel Blog</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="footer-column-title">Our Services</h3>
+                <ul class="footer-links">
+                    <li><a href="services.html#flights">Air Ticket Bookings</a></li>
+                    <li><a href="packages.html">Holiday Tour Packages</a></li>
+                    <li><a href="visa.html">Visa Assistance</a></li>
+                    <li><a href="passport.html">Passport Guidance</a></li>
+                    <li><a href="services.html#forex">Foreign Exchange</a></li>
+                    <li><a href="services.html#insurance">Travel Insurance</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="footer-column-title">Contact Office</h3>
+                <ul class="footer-contact">
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>75,Sable Building,Taikiya Ward,S.M. Road, Kurla (w), Mumbai, Maharashtra - 400070</span>
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span><a href="tel:+919082844155">+91 90828 44155</a></span>
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span><a href="mailto:ameya71184@gmail.com">ameya71184@gmail.com</a></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <div>&copy; 2026 Chaitanya Travels. All Rights Reserved.</div>
+            <div class="footer-policies">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-of-use.html">Terms of Use</a>
+                <a href="cancellation-policy.html">Cancellation Policy</a>
+                <a href="refund-policy.html">Refund Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Widgets -->
+    <div class="floating-widgets">
+        <a href="tel:+919082844155" class="floating-btn floating-btn-call" aria-label="Call Chaitanya Travels directly"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+        <a href="https://wa.me/919930315587" target="_blank" rel="noopener noreferrer" class="floating-btn floating-btn-whatsapp" aria-label="Chat via WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        <a href="#" class="floating-btn floating-btn-top" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></a>
+    </div>
+
+    <!-- JavaScript Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/animation.js"></script>
+    <script>
+        // Custom Inline Script for Filtering Logic inside packages.html
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebarForm = document.getElementById('sidebar-filters-form');
+            const cards = document.querySelectorAll('.package-card-filterable');
+            const destInput = document.getElementById('filter-dest');
+            const budgetSlider = document.getElementById('filter-budget');
+            const countSpan = document.getElementById('packages-count');
+            const sortSelect = document.getElementById('sort-select');
+            
+            const performFilter = () => {
+                const searchDest = destInput.value.toLowerCase().trim();
+                const maxBudget = parseInt(budgetSlider.value);
+                
+                // Get checked categories
+                const checkedCategories = Array.from(sidebarForm.querySelectorAll('input[name="category"]:checked')).map(el => el.value);
+                // Get checked durations
+                const checkedDurations = Array.from(sidebarForm.querySelectorAll('input[name="duration"]:checked')).map(el => el.value);
+
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const price = parseInt(card.getAttribute('data-price') || '0');
+                    const tagsStr = card.getAttribute('data-tags') || '';
+                    const tags = tagsStr.split(',');
+                    const title = card.querySelector('.package-title').textContent.toLowerCase();
+                    const highlights = card.querySelector('.package-highlights').textContent.toLowerCase();
+                    
+                    let matchesDest = true;
+                    let matchesBudget = price <= maxBudget;
+                    let matchesCategory = true;
+                    let matchesDuration = true;
+
+                    if (searchDest !== '') {
+                        matchesDest = title.includes(searchDest) || highlights.includes(searchDest);
+                    }
+
+                    if (checkedCategories.length > 0) {
+                        matchesCategory = checkedCategories.some(cat => tags.includes(cat));
+                    }
+
+                    if (checkedDurations.length > 0) {
+                        matchesDuration = checkedDurations.some(dur => tags.includes(dur));
+                    }
+
+                    if (matchesDest && matchesBudget && matchesCategory && matchesDuration) {
+                        card.style.display = '';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (countSpan) countSpan.textContent = visibleCount;
+            };
+
+            // Event Listeners for Filters
+            if (sidebarForm) {
+                sidebarForm.addEventListener('change', performFilter);
+                sidebarForm.addEventListener('reset', () => {
+                    setTimeout(() => {
+                        performFilter();
+                        const budgetVal = document.getElementById('budget-value');
+                        if (budgetVal) budgetVal.textContent = '₹1,00,000';
+                    }, 50);
+                });
+            }
+            if (destInput) destInput.addEventListener('input', performFilter);
+            if (budgetSlider) budgetSlider.addEventListener('input', performFilter);
+
+            // Sorting logic
+            if (sortSelect) {
+                sortSelect.addEventListener('change', () => {
+                    const sortBy = sortSelect.value;
+                    const container = document.querySelector('.packages-grid');
+                    const cardsArray = Array.from(cards);
+
+                    if (sortBy === 'price-low') {
+                        cardsArray.sort((a, b) => parseInt(a.getAttribute('data-price')) - parseInt(b.getAttribute('data-price')));
+                    } else if (sortBy === 'price-high') {
+                        cardsArray.sort((a, b) => parseInt(b.getAttribute('data-price')) - parseInt(a.getAttribute('data-price')));
+                    } else if (sortBy === 'duration') {
+                        // duration sort: parse duration tag e.g. 1-5, 6-10
+                        const getDaysVal = (el) => {
+                            const tags = el.getAttribute('data-tags').split(',');
+                            if (tags.includes('1-5')) return 3;
+                            if (tags.includes('6-10')) return 8;
+                            return 12;
+                        };
+                        cardsArray.sort((a, b) => getDaysVal(a) - getDaysVal(b));
+                    }
+
+                    // Re-append cards sorted to grid
+                    cardsArray.forEach(card => container.appendChild(card));
+                });
+            }
+        });
+    </script>
+</body>
+</html>

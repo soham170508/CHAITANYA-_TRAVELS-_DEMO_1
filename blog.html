@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Guides & Visa Updates Blog | Chaitanya Travels Pune</title>
+    <meta name="description" content="Stay updated with travel guides, visa rules, passport renewal instructions, packing tips, and destination recommendations from Chaitanya Travels.">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .blog-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        .blog-img-wrap {
+            height: 200px;
+            overflow: hidden;
+        }
+        .blog-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .blog-card:hover .blog-img {
+            transform: scale(1.05);
+        }
+        .blog-body {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .blog-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .blog-tag {
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--secondary);
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+        .blog-title {
+            font-size: 18px;
+            margin-bottom: 12px;
+            line-height: 1.35;
+        }
+        .blog-snippet {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+        .blog-link {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        body.dark-mode .blog-link {
+            color: var(--secondary);
+        }
+        .blog-link:hover {
+            color: var(--secondary);
+        }
+        @media screen and (max-width: 900px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media screen and (max-width: 600px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader-screen">
+        <div class="loader-spinner"></div>
+        <div class="loader-logo">CHAITANYA <span>TRAVELS</span></div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scroll-bar"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="navbar-wrapper">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">C</div>
+                <div class="logo-text">CHAITANYA <span>TRAVELS</span></div>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                
+                <!-- Mega Menu for Packages -->
+                <div class="nav-item-dropdown has-mega-menu">
+                    <a href="packages.html" class="nav-link">
+                        Packages 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </a>
+                    <div class="mega-menu">
+                        <div>
+                            <div class="mega-column-title">Domestic Tours</div>
+                            <ul>
+                                <li><a class="dropdown-link" href="domestic.html#kerala">Kerala Packages</a></li>
+                                <li><a class="dropdown-link" href="domestic.html#kashmir">Kashmir Paradise</a></li>
+                                <li><a class="dropdown-link" href="domestic.html#goa">Goa Beach Escapes</a></li>
+                                <li><a class="dropdown-link" href="domestic.html#rajasthan">Rajasthan Heritage</a></li>
+                                <li><a class="dropdown-link" href="domestic.html#himachal">Himachal Hills</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="mega-column-title">International Tours</div>
+                            <ul>
+                                <li><a class="dropdown-link" href="international.html#dubai">Dubai Extravaganza</a></li>
+                                <li><a class="dropdown-link" href="international.html#thailand">Thailand Tropical</a></li>
+                                <li><a class="dropdown-link" href="international.html#singapore">Singapore Wonders</a></li>
+                                <li><a class="dropdown-link" href="international.html#bali">Bali Romantic Holidays</a></li>
+                                <li><a class="dropdown-link" href="international.html#maldives">Maldives Luxury Villas</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="mega-column-title">Specialty Tours</div>
+                            <ul>
+                                <li><a class="dropdown-link" href="packages.html?category=pilgrimage">Pilgrimage Specials</a></li>
+                                <li><a class="dropdown-link" href="packages.html?category=adventure">Adventure Tours</a></li>
+                                <li><a class="dropdown-link" href="packages.html?category=honeymoon">Honeymoon Specials</a></li>
+                                <li><a class="dropdown-link" href="packages.html?category=family">Family Holidays</a></li>
+                                <li><a class="dropdown-link" href="packages.html?category=group">Group Tours</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="mega-column-title">Visa & Passport</div>
+                            <ul>
+                                <li><a class="dropdown-link" href="visa.html">Visa Assistance</a></li>
+                                <li><a class="dropdown-link" href="passport.html">New Passport Applications</a></li>
+                                <li><a class="dropdown-link" href="passport.html#renewal">Passport Renewals</a></li>
+                                <li><a class="dropdown-link" href="services.html#forex">Foreign Exchange</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown Menu for Services -->
+                <div class="nav-item-dropdown">
+                    <a href="services.html" class="nav-link">
+                        Services 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-link" href="services.html#flights">Air Ticket Booking</a></li>
+                        <li><a class="dropdown-link" href="services.html#hotels">Hotel Booking</a></li>
+                        <li><a class="dropdown-link" href="visa.html">Visa Processing</a></li>
+                        <li><a class="dropdown-link" href="passport.html">Passport Services</a></li>
+                        <li><a class="dropdown-link" href="services.html#forex">Foreign Exchange</a></li>
+                        <li><a class="dropdown-link" href="services.html#insurance">Travel Insurance</a></li>
+                        <li><a class="dropdown-link" href="services.html#freelance">Freelance Tour Manager</a></li>
+                    </ul>
+                </div>
+
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="blog.html" class="nav-link active">Blog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                
+                <a href="contact.html" class="nav-cta">Book Now</a>
+            </nav>
+
+            <!-- Dark Mode Toggle and Hamburger -->
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="theme-toggle-btn" aria-label="Toggle dark mode"></div>
+                <div class="mobile-toggle" id="mobile-toggle" aria-label="Open navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header (Breadcrumbs) -->
+    <section class="page-header" style="background: linear-gradient(rgba(22, 50, 36, 0.8), rgba(22, 50, 36, 0.85)), url('https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;">
+        <div class="container">
+            <h1 class="animate-slide-up">Travel Insights & Guides</h1>
+            <div class="breadcrumbs animate-slide-up delay-100">
+                <a href="index.html">Home</a>
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                <span>Blog</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Grid Section -->
+    <section class="page-content-wrapper">
+        <div class="container">
+            <div class="blog-grid">
+                
+                <!-- Article 1: Kashmir -->
+                <article class="blog-card animate-slide-up">
+                    <div class="blog-img-wrap">
+                        <img class="blog-img" src="https://images.unsplash.com/photo-1566228015668-4c45dbc4e2f5?auto=format&fit=crop&w=600&q=80" alt="Kashmir Dal Lake landscape">
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta">
+                            <span class="blog-tag">Destinations</span>
+                            <span>June 20, 2026</span>
+                        </div>
+                        <h2 class="blog-title">Top 5 Places to Visit in Kashmir this Summer</h2>
+                        <p class="blog-snippet">Plan your valley retreat. Discover why Gulmarg gondola rides, Sonamarg glacier treks, and Dal Lake houseboats are perfect choices this summer...</p>
+                        <a href="contact.html?enquiry=Kashmir-Blog-Query" class="blog-link">Read Article <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                    </div>
+                </article>
+
+                <!-- Article 2: Schengen -->
+                <article class="blog-card animate-slide-up delay-100">
+                    <div class="blog-img-wrap">
+                        <img class="blog-img" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Swiss valley mountains">
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta">
+                            <span class="blog-tag">Visas</span>
+                            <span>June 15, 2026</span>
+                        </div>
+                        <h2 class="blog-title">Schengen Visa: Essential Checklist for Indians</h2>
+                        <p class="blog-snippet">Avoid visa rejection marks. Learn how to present bank statements, ITR sheets, and sponsorship files to ensure Schengen approval rates...</p>
+                        <a href="visa.html" class="blog-link">View Visa Rules <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                    </div>
+                </article>
+
+                <!-- Article 3: Passport -->
+                <article class="blog-card animate-slide-up delay-200">
+                    <div class="blog-img-wrap">
+                        <img class="blog-img" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80" alt="Passport booklet close up">
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta">
+                            <span class="blog-tag">Passports</span>
+                            <span>June 10, 2026</span>
+                        </div>
+                        <h2 class="blog-title">A Guide to Passport Renewal in Pune</h2>
+                        <p class="blog-snippet">Is your passport booklet expiring soon? Check the required document list and booking guidelines at the Pune Passport Seva Kendra (PSK) center...</p>
+                        <a href="passport.html" class="blog-link">View Checklist <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <div class="logo-icon" style="background: var(--secondary); color: #ffffff; border-color: #ffffff;">C</div>
+                    <div class="logo-text" style="color: #ffffff;">CHAITANYA <span style="color: var(--secondary);">TRAVELS</span></div>
+                </a>
+                <p class="footer-desc">Providing premium, high-value travel tours and vacation package setups for families, couples, and groups. Your trusted booking consultant in Pune.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon" aria-label="Facebook Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                    <a href="#" class="social-icon" aria-label="Instagram Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="#" class="social-icon" aria-label="Twitter Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-column-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="packages.html">Tour Packages</a></li>
+                    <li><a href="gallery.html">Photo Gallery</a></li>
+                    <li><a href="blog.html">Travel Blog</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="footer-column-title">Our Services</h3>
+                <ul class="footer-links">
+                    <li><a href="services.html#flights">Air Ticket Bookings</a></li>
+                    <li><a href="packages.html">Holiday Tour Packages</a></li>
+                    <li><a href="visa.html">Visa Assistance</a></li>
+                    <li><a href="passport.html">Passport Guidance</a></li>
+                    <li><a href="services.html#forex">Foreign Exchange</a></li>
+                    <li><a href="services.html#insurance">Travel Insurance</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="footer-column-title">Contact Office</h3>
+                <ul class="footer-contact">
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>75,Sable Building,Taikiya Ward,S.M. Road, Kurla (w), Mumbai, Maharashtra - 400070</span>
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span><a href="tel:+919082844155">+91 90828 44155</a></span>
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span><a href="mailto:ameya71184@gmail.com">ameya71184@gmail.com</a></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <div>&copy; 2026 Chaitanya Travels. All Rights Reserved.</div>
+            <div class="footer-policies">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-of-use.html">Terms of Use</a>
+                <a href="cancellation-policy.html">Cancellation Policy</a>
+                <a href="refund-policy.html">Refund Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Widgets -->
+    <div class="floating-widgets">
+        <a href="tel:+919082844155" class="floating-btn floating-btn-call" aria-label="Call Chaitanya Travels directly"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+        <a href="https://wa.me/919930315587" target="_blank" rel="noopener noreferrer" class="floating-btn floating-btn-whatsapp" aria-label="Chat via WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        <a href="#" class="floating-btn floating-btn-top" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></a>
+    </div>
+
+    <!-- JavaScript Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/animation.js"></script>
+</body>
+</html>

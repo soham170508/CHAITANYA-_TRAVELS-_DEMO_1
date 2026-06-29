@@ -1,0 +1,323 @@
+/* ==========================================================================
+   Chaitanya Travels - Responsive Media Queries (responsive.css)
+   ========================================================================== */
+
+/* Laptop / Desktop adjustments (Max: 1024px) */
+@media screen and (max-width: 1024px) {
+    .container {
+        padding: 0 20px;
+    }
+    
+    .hero-headline {
+        font-size: 50px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+    
+    .packages-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    
+    .search-panel {
+        padding: 20px;
+        margin-top: 10px;
+    }
+    
+    .search-form {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .search-form .btn-primary {
+        grid-column: span 2;
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+/* Tablet portrait adjustments (Max: 768px) */
+@media screen and (max-width: 768px) {
+    :root {
+        --nav-height: 70px;
+        --nav-height-sticky: 60px;
+    }
+    
+    .section {
+        padding: 60px 0;
+    }
+    
+    .section-header {
+        margin-bottom: 40px;
+    }
+    
+    .section-header .title {
+        font-size: 28px;
+    }
+    
+    /* Header/Navigation mobile conversion */
+    .mobile-toggle {
+        display: flex;
+        z-index: 1001;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 320px;
+        height: 100vh;
+        background: var(--bg-pure);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 100px 30px 40px 30px;
+        gap: 20px;
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 999;
+        overflow-y: auto;
+    }
+    
+    .nav-menu.active {
+        right: 0;
+    }
+    
+    .nav-link {
+        color: var(--text-main);
+        font-size: 18px;
+        width: 100%;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 10px;
+    }
+    
+    .navbar-wrapper.sticky .nav-link {
+        color: var(--text-main);
+    }
+    
+    .nav-cta {
+        width: 100%;
+        text-align: center;
+        margin-top: 10px;
+    }
+    
+    /* Dropdowns in Mobile Navigation */
+    .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        padding: 5px 0 5px 15px;
+        display: none;
+        background: transparent;
+    }
+    
+    .nav-item-dropdown.active .dropdown-menu {
+        display: block;
+    }
+    
+    .nav-item-dropdown > a {
+        justify-content: space-between;
+    }
+    
+    /* Mega menu collapse in mobile */
+    .mega-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        padding: 5px 0 5px 15px;
+        display: none;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        background: transparent;
+    }
+    
+    .has-mega-menu.active .mega-menu {
+        display: block;
+    }
+    
+    .mega-column-title {
+        font-size: 13px;
+        margin-top: 10px;
+        margin-bottom: 6px;
+    }
+    
+    /* Hero adjustment */
+    .hero-headline {
+        font-size: 38px;
+        margin-bottom: 12px;
+    }
+    
+    .hero-subtitle {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+    
+    .hero-btns {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .hero-btns .btn {
+        width: 100%;
+    }
+    
+    /* Stats grid */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Timeline */
+    .timeline::after {
+        left: 31px;
+    }
+    
+    .timeline-container {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+    
+    .timeline-container::after {
+        left: 21px;
+        right: auto;
+    }
+    
+    .right {
+        left: 0%;
+    }
+    
+    /* Gallery */
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .gallery-item:nth-child(5n+1) {
+        grid-column: span 1;
+    }
+    
+    /* Newsletter Form */
+    .newsletter-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .newsletter-input {
+        width: 100%;
+    }
+    .newsletter-section {
+        padding: 40px 20px;
+    }
+    
+    /* Lightbox modal arrows */
+    .lightbox-arrow {
+        font-size: 30px;
+    }
+    .lightbox-arrow-left {
+        left: 10px;
+    }
+    .lightbox-arrow-right {
+        right: 10px;
+    }
+}
+
+/* Mobile landscape and smaller phones (Max: 480px) */
+@media screen and (max-width: 480px) {
+    .hero-headline {
+        font-size: 32px;
+    }
+    
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+    .search-form .btn-primary {
+        grid-column: span 1;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .packages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .footer-policies {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .contact-cta-card {
+        padding: 40px 20px;
+    }
+    
+    .contact-cta-title {
+        font-size: 28px;
+    }
+    
+    .floating-widgets {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .floating-btn {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .page-header h1 {
+        font-size: 32px;
+    }
+}

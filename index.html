@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaitanya Travels | Premium Tour & Travel Agency in Pune</title>
+    <meta name="description" content="Explore India and the world with Chaitanya Travels. Premium customized tour packages, air ticket booking, visa processing, passport assistance, and foreign exchange in Pune.">
+    
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Chaitanya Travels | Premium Travel Agency in Pune">
+    <meta property="og:description" content="Book customized holiday packages, flights, visa assistance, and passport services with Chaitanya Travels.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:url" content="https://chaitanyatravels.co.in">
+    <meta property="og:type" content="website">
+
+    <!-- CSS Links -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- 1. Full Page Loading Screen -->
+    <div id="loader-screen">
+        <div class="loader-spinner"></div>
+        <div class="loader-logo">CHAITANYA <span>TRAVELS</span></div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scroll-bar"></div>
+    </div>
+
+    <!-- 2. Sticky Header & Navigation Bar -->
+    <header class="navbar-wrapper">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">C</div>
+                <div class="logo-text">CHAITANYA <span>TRAVELS</span></div>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                
+                <!-- Mega Menu for Packages -->
+                <div class="nav-item-dropdown has-mega-menu">
+                    <a href="packages.html" class="nav-link">
+                        Packages 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </a>
+                    <div class="mega-menu">
+                        <div>
+                            <div class="mega-column-title">Domestic Tours</div>
+                            <ul>
+                                <li><a class="dropdown-link" href="domestic.html#kerala">Kerala Packages</a></li>
+                                <li><a class="dropdown-link" href="domestic.html#kashmir">Kashmir Paradise</a></li>
+                                <li><a class="dropdown-link" href="domestic.html#goa">Goa Beach Escapes</a></li>
+                                <li><a class="dropdown-link" href="domestic.html#rajasthan">Rajasthan Heritage</a></li>
+                                <li><a class="dropdown-link" href="domestic.html#himachal">Himachal Hills</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="mega-column-title">International Tours</div>
+                            <ul>
+                                <li><a class="dropdown-link" href="international.html#dubai">Dubai Extravaganza</a></li>
+                                <li><a class="dropdown-link" href="international.html#thailand">Thailand Tropical</a></li>
+                                <li><a class="dropdown-link" href="international.html#singapore">Singapore Wonders</a></li>
+                                <li><a class="dropdown-link" href="international.html#bali">Bali Romantic Holidays</a></li>
+                                <li><a class="dropdown-link" href="international.html#maldives">Maldives Luxury Villas</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="mega-column-title">Specialty Tours</div>
+                            <ul>
+                                <li><a class="dropdown-link" href="packages.html?category=pilgrimage">Pilgrimage Specials</a></li>
+                                <li><a class="dropdown-link" href="packages.html?category=adventure">Adventure Tours</a></li>
+                                <li><a class="dropdown-link" href="packages.html?category=honeymoon">Honeymoon Specials</a></li>
+                                <li><a class="dropdown-link" href="packages.html?category=family">Family Holidays</a></li>
+                                <li><a class="dropdown-link" href="packages.html?category=group">Group Tours</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="mega-column-title">Visa & Passport</div>
+                            <ul>
+                                <li><a class="dropdown-link" href="visa.html">Visa Assistance</a></li>
+                                <li><a class="dropdown-link" href="passport.html">New Passport Applications</a></li>
+                                <li><a class="dropdown-link" href="passport.html#renewal">Passport Renewals</a></li>
+                                <li><a class="dropdown-link" href="services.html#forex">Foreign Exchange</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown Menu for Services -->
+                <div class="nav-item-dropdown">
+                    <a href="services.html" class="nav-link">
+                        Services 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-link" href="services.html#flights">Air Ticket Booking</a></li>
+                        <li><a class="dropdown-link" href="services.html#hotels">Hotel Booking</a></li>
+                        <li><a class="dropdown-link" href="visa.html">Visa Processing</a></li>
+                        <li><a class="dropdown-link" href="passport.html">Passport Services</a></li>
+                        <li><a class="dropdown-link" href="services.html#forex">Foreign Exchange</a></li>
+                        <li><a class="dropdown-link" href="services.html#insurance">Travel Insurance</a></li>
+                        <li><a class="dropdown-link" href="services.html#freelance">Freelance Tour Manager</a></li>
+                    </ul>
+                </div>
+
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                
+                <a href="contact.html" class="nav-cta">Book Now</a>
+            </nav>
+
+            <!-- Dark Mode Toggle and Hamburger -->
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="theme-toggle-btn" aria-label="Toggle dark mode"></div>
+                <div class="mobile-toggle" id="mobile-toggle" aria-label="Open navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. Hero Slideshow Section -->
+    <section class="hero-slider-container">
+        <!-- Slide 1 -->
+        <div class="hero-slide active">
+            <img class="hero-slide-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80" alt="Beautiful Luxury Beach Resort">
+        </div>
+        <!-- Slide 2 -->
+        <div class="hero-slide">
+            <img class="hero-slide-img" src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1920&q=80" alt="Adventure Mountain Lake Tour">
+        </div>
+        <!-- Slide 3 -->
+        <div class="hero-slide">
+            <img class="hero-slide-img" src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1920&q=80" alt="Vibrant International City Skyline">
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-headline animate-slide-up">Discover The World With Comfort & Style</h1>
+            <p class="hero-subtitle animate-slide-up delay-200">Chaitanya Travels offers premium customized tours, flight booking, visa processing, and end-to-end travel assistance.</p>
+            
+            <div class="hero-btns animate-slide-up delay-300">
+                <a href="packages.html" class="btn btn-primary">Explore Packages</a>
+                <a href="services.html" class="btn btn-secondary" style="background-color: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35);">Our Services</a>
+            </div>
+
+            <!-- Glassmorphism Destination Search Panel -->
+            <div class="search-panel animate-slide-up delay-400">
+                <form class="search-form" id="home-search-form">
+                    <div class="search-field">
+                        <label for="search-dest">Destination</label>
+                        <div class="search-input-wrap">
+                            <input type="text" id="search-dest" placeholder="Where to go?" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="search-field">
+                        <label for="search-date">Travel Date</label>
+                        <div class="search-input-wrap">
+                            <input type="date" id="search-date">
+                        </div>
+                    </div>
+                    <div class="search-field">
+                        <label for="search-travelers">Travelers</label>
+                        <div class="search-input-wrap">
+                            <select id="search-travelers">
+                                <option value="1">1 Traveler</option>
+                                <option value="2" selected>2 Travelers</option>
+                                <option value="3-5">3 - 5 Travelers</option>
+                                <option value="6+">6+ Group Travelers</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="search-field">
+                        <label for="search-budget">Max Budget</label>
+                        <div class="search-input-wrap">
+                            <select id="search-budget">
+                                <option value="25000">Below ₹25,000</option>
+                                <option value="50000" selected>₹25,000 - ₹50,000</option>
+                                <option value="100000">₹50,000 - ₹1,00,000</option>
+                                <option value="200000">Above ₹1,00,000</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="padding: 12px 36px; height: 48px;">Search</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Slider Arrows -->
+        <div class="slider-arrow slider-arrow-prev">&#10094;</div>
+        <div class="slider-arrow slider-arrow-next">&#10095;</div>
+
+        <!-- Slider Dots -->
+        <div class="slider-dots"></div>
+
+        <!-- Smooth Scroll Indicator -->
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="scroll-indicator-mouse">
+                <div class="scroll-indicator-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Trusted By Section (Statistics Counters) -->
+    <section class="section section-bg">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item animate-zoom-in">
+                    <div class="stat-number" data-target="15000" data-suffix="+">0</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item animate-zoom-in delay-100">
+                    <div class="stat-number" data-target="35" data-suffix="+">0</div>
+                    <div class="stat-label">Countries Covered</div>
+                </div>
+                <div class="stat-item animate-zoom-in delay-200">
+                    <div class="stat-number" data-target="15" data-suffix="+">0</div>
+                    <div class="stat-label">Years of Experience</div>
+                </div>
+                <div class="stat-item animate-zoom-in delay-300">
+                    <div class="stat-number" data-target="1200" data-suffix="+">0</div>
+                    <div class="stat-label">Tours Organized</div>
+                </div>
+                <div class="stat-item animate-zoom-in delay-400">
+                    <div class="stat-number" data-target="99" data-suffix="%">0</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Featured Destinations Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header animate-slide-up">
+                <span class="subtitle">Explore Locations</span>
+                <h2 class="title">Featured Destinations</h2>
+                <p class="description">Handpicked domestic and international hotspots for your next luxury vacation, thrilling adventure, or peaceful pilgrimage.</p>
+            </div>
+
+            <!-- Destination Filtering Buttons -->
+            <div class="package-filters animate-slide-up delay-100">
+                <button class="filter-btn active" data-filter="all">All Packages</button>
+                <button class="filter-btn" data-filter="domestic">Domestic</button>
+                <button class="filter-btn" data-filter="international">International</button>
+                <button class="filter-btn" data-filter="luxury">Luxury</button>
+                <button class="filter-btn" data-filter="adventure">Adventure</button>
+                <button class="filter-btn" data-filter="pilgrimage">Pilgrimage</button>
+            </div>
+
+            <!-- Interactive Destinations Cards Grid -->
+            <div class="packages-grid">
+                <!-- Card 1: Kashmir -->
+                <div class="package-card package-card-filterable animate-slide-up" data-category="domestic" data-tags="luxury">
+                    <div class="package-image-wrap">
+                        <span class="package-badge">Popular</span>
+                        <img class="package-image" src="https://images.unsplash.com/photo-1566228015668-4c45dbc4e2f5?auto=format&fit=crop&w=600&q=80" alt="Kashmir Paradise Tour" loading="lazy">
+                        <span class="package-duration">6 Days / 5 Nights</span>
+                    </div>
+                    <div class="package-body">
+                        <span class="package-dest">India</span>
+                        <h3 class="package-title">Heavenly Kashmir Paradise</h3>
+                        <ul class="package-highlights">
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Shikara Ride in Dal Lake</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Houseboat Stay in Srinagar</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Snow Valley visit in Gulmarg</li>
+                        </ul>
+                        <div class="package-footer">
+                            <div class="package-price">
+                                <span>Starting from</span>
+                                <span>₹28,500</span>
+                            </div>
+                            <button class="btn btn-secondary btn-book-now" data-package="Kashmir Paradise" data-price="28500">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Dubai -->
+                <div class="package-card package-card-filterable animate-slide-up delay-100" data-category="international" data-tags="luxury">
+                    <div class="package-image-wrap">
+                        <span class="package-badge">Luxury</span>
+                        <img class="package-image" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" alt="Dubai City Skyline Tour" loading="lazy">
+                        <span class="package-duration">5 Days / 4 Nights</span>
+                    </div>
+                    <div class="package-body">
+                        <span class="package-dest">United Arab Emirates</span>
+                        <h3 class="package-title">Dubai Extravaganza Tour</h3>
+                        <ul class="package-highlights">
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Burj Khalifa 124th Floor Entry</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Desert Safari with BBQ Dinner</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Marina Cruise Dinner</li>
+                        </ul>
+                        <div class="package-footer">
+                            <div class="package-price">
+                                <span>Starting from</span>
+                                <span>₹48,990</span>
+                            </div>
+                            <button class="btn btn-secondary btn-book-now" data-package="Dubai Extravaganza" data-price="48990">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Kerala -->
+                <div class="package-card package-card-filterable animate-slide-up delay-200" data-category="domestic" data-tags="pilgrimage,luxury">
+                    <div class="package-image-wrap">
+                        <span class="package-badge">Best Seller</span>
+                        <img class="package-image" src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=600&q=80" alt="Kerala Backwaters Tour" loading="lazy">
+                        <span class="package-duration">7 Days / 6 Nights</span>
+                    </div>
+                    <div class="package-body">
+                        <span class="package-dest">India</span>
+                        <h3 class="package-title">Kerala Houseboat & Hills</h3>
+                        <ul class="package-highlights">
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Munnar Tea Garden Walks</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Alleppey Backwater Cruise</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Padmanabhaswamy Temple visit</li>
+                        </ul>
+                        <div class="package-footer">
+                            <div class="package-price">
+                                <span>Starting from</span>
+                                <span>₹22,400</span>
+                            </div>
+                            <button class="btn btn-secondary btn-book-now" data-package="Kerala Houseboat & Hills" data-price="22400">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;" class="animate-slide-up">
+                <a href="packages.html" class="btn btn-outline">Explore All Packages</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Why Choose Us Section -->
+    <section class="section section-bg">
+        <div class="container">
+            <div class="section-header animate-slide-up">
+                <span class="subtitle">Our Strengths</span>
+                <h2 class="title">Why Choose Chaitanya Travels</h2>
+                <p class="description">We craft exceptional travel experiences backed by over 15 years of industry excellence, local knowledge, and absolute trust.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card animate-slide-up">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 2 18 2 18 6 6 6"/><rect x="3" y="6" width="18" height="16" rx="2"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                    </div>
+                    <h3 class="feature-title">Expert Travel Planning</h3>
+                    <p class="feature-desc">Every itinerary is hand-crafted by senior travel planners to match your specific taste, pacing, and preferences.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="feature-card animate-slide-up delay-100">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <h3 class="feature-title">Best Price Guarantee</h3>
+                    <p class="feature-desc">We leverage direct partnerships with hoteliers, airlines, and local ground handlers to guarantee unbeatable pricing.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="feature-card animate-slide-up delay-200">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                    </div>
+                    <h3 class="feature-title">24/7 Ground Assistance</h3>
+                    <p class="feature-desc">Enjoy complete peace of mind with our dedicated emergency support helpline, standing by you during your entire trip.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="feature-card animate-slide-up delay-300">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <h3 class="feature-title">Visa & Documentation</h3>
+                    <p class="feature-desc">Avoid embassy delays. Our in-house visa assistance division processes visa files with precision for all major countries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Services Overview Grid -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header animate-slide-up">
+                <span class="subtitle">Complete Solutions</span>
+                <h2 class="title">Our Travel Services</h2>
+                <p class="description">Chaitanya Travels is your one-stop travel partner. We handle all elements of your journey, ensuring comfort and convenience.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card animate-slide-up">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    </div>
+                    <h3 class="service-title">Holiday Tour Packages</h3>
+                    <p class="service-desc">Fully structured domestic and international customized vacation packages, group tours, and romantic honeymoons.</p>
+                    <a href="packages.html" class="service-link">View Packages <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card animate-slide-up delay-100">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg>
+                    </div>
+                    <h3 class="service-title">Flight & Airline Booking</h3>
+                    <p class="service-desc">Domestic & international air tickets booked at optimal fares. We handle flight upgrades, meal selections, and cancellations.</p>
+                    <a href="services.html#flights" class="service-link">Book Flights <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card animate-slide-up delay-200">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    </div>
+                    <h3 class="service-title">Visa & Passport Services</h3>
+                    <p class="service-desc">Complete assistance with visa profiling, document compiling, online application submissions, and mock interview prep.</p>
+                    <a href="visa.html" class="service-link">Visa Application <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Travel Process Timeline -->
+    <section class="section section-bg">
+        <div class="container">
+            <div class="section-header animate-slide-up">
+                <span class="subtitle">Step-By-Step</span>
+                <h2 class="title">Our Travel Planning Process</h2>
+                <p class="description">How we transform your dream vacation plans into a seamless, stress-free holiday execution.</p>
+            </div>
+
+            <div class="timeline">
+                <!-- Timeline item 1 -->
+                <div class="timeline-container left animate-slide-left">
+                    <div class="timeline-content">
+                        <span class="timeline-step">Step 01</span>
+                        <h3 class="timeline-title">Free Consultation</h3>
+                        <p class="timeline-desc">Discuss your destination choice, pacing, hotel preferences, and budget ranges with our senior tour consultant.</p>
+                    </div>
+                </div>
+                <!-- Timeline item 2 -->
+                <div class="timeline-container right animate-slide-right">
+                    <div class="timeline-content">
+                        <span class="timeline-step">Step 02</span>
+                        <h3 class="timeline-title">Custom Itinerary Building</h3>
+                        <p class="timeline-desc">Receive a personalized, day-by-day vacation itinerary proposal with hotel and flight selection details.</p>
+                    </div>
+                </div>
+                <!-- Timeline item 3 -->
+                <div class="timeline-container left animate-slide-left">
+                    <div class="timeline-content">
+                        <span class="timeline-step">Step 03</span>
+                        <h3 class="timeline-title">Booking & Documentation</h3>
+                        <p class="timeline-desc">Secure hotel rooms, flights, and tours. We compile your visa files, book appointment slots, and issue travel cards.</p>
+                    </div>
+                </div>
+                <!-- Timeline item 4 -->
+                <div class="timeline-container right animate-slide-right">
+                    <div class="timeline-content">
+                        <span class="timeline-step">Step 04</span>
+                        <h3 class="timeline-title">Bon Voyage!</h3>
+                        <p class="timeline-desc">Receive your complete physical travel kit (vouchers, visa documents, travel insurance) and head out for your trip!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Testimonials Carousel -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header animate-slide-up">
+                <span class="subtitle">Testimonials</span>
+                <h2 class="title">What Our Travelers Say</h2>
+                <p class="description">Read genuine reviews from families, couples, and groups who explored their dream destinations with Chaitanya Travels.</p>
+            </div>
+
+            <div class="testimonials-slider-container animate-zoom-in">
+                <div class="testimonials-track">
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <span class="testimonial-quote-icon">“</span>
+                            <p class="testimonial-review">"We booked our family trip to Kashmir through Chaitanya Travels. The houseboat stay in Srinagar and the snow tours in Gulmarg were organized flawlessly. Extremely professional planning and direct ground support!"</p>
+                            <div class="testimonial-rating">
+                                &#9733;&#9733;&#9733;&#9733;&#9733;
+                            </div>
+                            <div class="testimonial-user">
+                                <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Rahul Deshmukh customer avatar">
+                                <div class="testimonial-info">
+                                    <h4 class="testimonial-name">Rahul Deshmukh</h4>
+                                    <span class="testimonial-location">Pune, India</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <span class="testimonial-quote-icon">“</span>
+                            <p class="testimonial-review">"Superb visa processing service. I needed urgent Dubai visa processing for my family. The team compiled and approved it within 48 hours. Absolute lifesavers. Highly recommended travel agency in Pune!"</p>
+                            <div class="testimonial-rating">
+                                &#9733;&#9733;&#9733;&#9733;&#9733;
+                            </div>
+                            <div class="testimonial-user">
+                                <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Pooja Joshi customer avatar">
+                                <div class="testimonial-info">
+                                    <h4 class="testimonial-name">Pooja Joshi</h4>
+                                    <span class="testimonial-location">New Sangavi, Pune</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Navigation Dots -->
+                <div class="testimonials-dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Memories Masonry Gallery -->
+    <section class="section section-bg">
+        <div class="container">
+            <div class="section-header animate-slide-up">
+                <span class="subtitle">Travel Memories</span>
+                <h2 class="title">Captured Moments</h2>
+                <p class="description">Glimpses of premium vacations, international city walks, and structural wonders shared by our happy clients.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item animate-zoom-in" data-category="international" data-title="Dubai Marina Cruise Skyline">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" alt="Dubai Marina" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">International</span>
+                        <h4 class="gallery-title">Dubai Skyline</h4>
+                    </div>
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item animate-zoom-in delay-100" data-category="domestic" data-title="Houseboat Cruise in Alleppey, Kerala">
+                    <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=600&q=80" alt="Kerala Backwaters Houseboat" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Domestic</span>
+                        <h4 class="gallery-title">Kerala Houseboat</h4>
+                    </div>
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item animate-zoom-in delay-200" data-category="domestic" data-title="Shikara ride on Dal Lake in Srinagar, Kashmir">
+                    <img src="https://images.unsplash.com/photo-1566228015668-4c45dbc4e2f5?auto=format&fit=crop&w=600&q=80" alt="Kashmir Dal Lake" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Domestic</span>
+                        <h4 class="gallery-title">Kashmir Paradise</h4>
+                    </div>
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item animate-zoom-in delay-300" data-category="international" data-title="Tropical sunset in Bali beach resort">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80" alt="Bali Beach" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">International</span>
+                        <h4 class="gallery-title">Bali sunset</h4>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;" class="animate-slide-up">
+                <a href="gallery.html" class="btn btn-outline">Open Image Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. FAQ Accordion Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header animate-slide-up">
+                <span class="subtitle">Got Questions?</span>
+                <h2 class="title">Frequently Asked Questions</h2>
+                <p class="description">Get immediate answers to common travel queries relating to packages, bookings, payments, and visa document rules.</p>
+            </div>
+
+            <div class="faq-container">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item animate-slide-up">
+                    <div class="faq-question">
+                        <span>How can I request a customized holiday tour package?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Simply navigate to our Contact page or click on the WhatsApp button. Provide your destination selection, headcount, budget limits, and travel dates. Our expert tour coordinator will build and email you a customized day-wise itinerary option within 24 hours.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="faq-item animate-slide-up">
+                    <div class="faq-question">
+                        <span>Do you provide flight bookings along with holiday packages?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes. We process flight tickets for both domestic and international sectors. We coordinate flight inclusions in vacation plans, manage seat allocation preferences, arrange meals, and track potential timing shifts.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="faq-item animate-slide-up">
+                    <div class="faq-question">
+                        <span>What is the process for tourist visa application processing?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        <p>For visa processing, we evaluate your passport details, draft application sheets, compile necessary finance and occupation proof papers, book appointment slots with the VFS Global centers, and conduct mock prep sessions for embassy interviews.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Newsletter Section -->
+    <section class="container" style="position: relative; z-index: 10;">
+        <div class="newsletter-section animate-zoom-in">
+            <h2 class="newsletter-title">Subscribe to our newsletter</h2>
+            <p class="newsletter-desc">Receive seasonal flight discounts, travel tips, passport rules updates, and curated tourist itineraries straight to your inbox.</p>
+            <div class="newsletter-form-container">
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your Email Address" aria-label="Enter email address" required>
+                    <button type="submit" class="btn btn-secondary" style="background: var(--accent); color: var(--primary); font-weight: 700;">Subscribe</button>
+                </form>
+            </div>
+            <p class="newsletter-privacy">We respect your privacy. No spam. Unsubscribe anytime.</p>
+        </div>
+    </section>
+
+    <!-- 13. Contact Call To Action Section -->
+    <section class="contact-cta-section">
+        <div class="container">
+            <div class="contact-cta-card animate-slide-up">
+                <h2 class="contact-cta-title">Ready for your next journey?</h2>
+                <p class="contact-cta-desc">Reach out to Chaitanya Travels. Let's make your dream vacation a reality.</p>
+                <div class="contact-cta-buttons">
+                    <a href="tel:+919082844155" class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 
+                        Call +91 9082844155
+                    </a>
+                    <a href="https://wa.me/919930315587" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> 
+                        WhatsApp Chat
+                    </a>
+                    <a href="contact.html" class="btn btn-primary">Enquire Online</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 14. Footer Component -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <!-- Footer Column 1 -->
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <div class="logo-icon" style="background: var(--secondary); color: #ffffff; border-color: #ffffff;">C</div>
+                    <div class="logo-text" style="color: #ffffff;">CHAITANYA <span style="color: var(--secondary);">TRAVELS</span></div>
+                </a>
+                <p class="footer-desc">Providing premium, high-value travel tours and vacation package setups for families, couples, and groups. Your trusted booking consultant in Pune.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon" aria-label="Facebook Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                    <a href="#" class="social-icon" aria-label="Instagram Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="#" class="social-icon" aria-label="Twitter Link"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+                </div>
+            </div>
+
+            <!-- Footer Column 2 -->
+            <div>
+                <h3 class="footer-column-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="packages.html">Tour Packages</a></li>
+                    <li><a href="gallery.html">Photo Gallery</a></li>
+                    <li><a href="blog.html">Travel Blog</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Footer Column 3 -->
+            <div>
+                <h3 class="footer-column-title">Our Services</h3>
+                <ul class="footer-links">
+                    <li><a href="services.html#flights">Air Ticket Bookings</a></li>
+                    <li><a href="packages.html">Holiday Tour Packages</a></li>
+                    <li><a href="visa.html">Visa Assistance</a></li>
+                    <li><a href="passport.html">Passport Guidance</a></li>
+                    <li><a href="services.html#forex">Foreign Exchange</a></li>
+                    <li><a href="services.html#insurance">Travel Insurance</a></li>
+                </ul>
+            </div>
+
+            <!-- Footer Column 4 -->
+            <div>
+                <h3 class="footer-column-title">Contact Office</h3>
+                <ul class="footer-contact">
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>75,Sable Building,Taikiya Ward,S.M. Road, Kurla (w), Mumbai, Maharashtra - 400070</span>
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span><a href="tel:+919082844155">+91 90828 44155</a></span>
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span><a href="mailto:ameya71184@gmail.com">ameya71184@gmail.com</a></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <div>&copy; 2026 Chaitanya Travels. All Rights Reserved.</div>
+            <div class="footer-policies">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-of-use.html">Terms of Use</a>
+                <a href="cancellation-policy.html">Cancellation Policy</a>
+                <a href="refund-policy.html">Refund Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 15. Floating Widgets -->
+    <div class="floating-widgets">
+        <a href="tel:+919082844155" class="floating-btn floating-btn-call" aria-label="Call Chaitanya Travels directly"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+        <a href="https://wa.me/919930315587" target="_blank" rel="noopener noreferrer" class="floating-btn floating-btn-whatsapp" aria-label="Chat via WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        <a href="#" class="floating-btn floating-btn-top" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></a>
+    </div>
+
+    <!-- JavaScript Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/slider.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/form-validation.js"></script>
+</body>
+</html>
